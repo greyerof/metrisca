@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/tls"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
@@ -201,6 +202,12 @@ func main() {
 		log.Fatalf("Failed to execute query: %v", err)
 	}
 
-	output := FormatOutput(result)
-	fmt.Print(output)
+	jsonString, err := json.Marshal(result)
+	if err != nil {
+		log.Fatalf("Failed to marshal result: %v", err)
+	}
+	fmt.Println(string(jsonString))
+
+	// output := FormatOutput(result)
+	// fmt.Print(output)
 }
